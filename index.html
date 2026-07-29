@@ -684,8 +684,15 @@ function procesarYGuardarFotos(fbKey, fotosBase64){
       });
     });
   }, Promise.resolve([])).then(function(fotosComprimidas){
+    console.log('[FOTOS][guardar] fbKey=', fbKey, 'cantidad=', fotosComprimidas.length,
+      'primeraLongitud=', fotosComprimidas[0] ? fotosComprimidas[0].length : null,
+      'prefijo=', fotosComprimidas[0] ? fotosComprimidas[0].substring(0,30) : null);
     return set(ref(db,'contenedor_fotos/' + fbKey), fotosComprimidas).then(function(){
+      console.log('[FOTOS][guardar] set() OK en contenedor_fotos/' + fbKey);
       return fotosComprimidas;
+    }).catch(function(err){
+      console.log('[FOTOS][guardar] set() ERROR en contenedor_fotos/' + fbKey, err);
+      throw err;
     });
   });
 }
@@ -737,13 +744,23 @@ function abrirPreview(d){
 
   // Si tiene fbKey, intentar cargar fotos desde Firebase
   if(d.fbKey){
+    console.log('[FOTOS][leer] consultando contenedor_fotos/' + d.fbKey);
     get(ref(db,'contenedor_fotos/' + d.fbKey)).then(function(snap){
+      console.log('[FOTOS][leer] snap.exists()=', snap.exists());
       if(snap.exists()){
         const val = snap.val();
+        console.log('[FOTOS][leer] tipo=', typeof val, 'esArray=', Array.isArray(val),
+          'keys=', val && typeof val === 'object' ? Object.keys(val) : null);
         d.fotos = Array.isArray(val) ? val : Object.values(val);
+        console.log('[FOTOS][leer] fotos.length=', d.fotos.length,
+          'primeraLongitud=', d.fotos[0] ? d.fotos[0].length : null,
+          'prefijo=', d.fotos[0] ? d.fotos[0].substring(0,30) : null);
+      } else {
+        console.log('[FOTOS][leer] NO existe nodo contenedor_fotos/' + d.fbKey);
       }
       _renderPreview(d);
-    }).catch(function(){
+    }).catch(function(err){
+      console.log('[FOTOS][leer] ERROR al leer contenedor_fotos/' + d.fbKey, err);
       _renderPreview(d);
     });
     return;
@@ -834,6 +851,7 @@ function _renderPreview(d){
 
   // ── Página 2: registro fotográfico ───────────────────────
   let pag2 = '';
+  console.log('[FOTOS][render] d.fotos existe=', !!d.fotos, 'length=', d.fotos ? d.fotos.length : 0, 'fotosCount=', d.fotosCount);
   if(d.fotos && d.fotos.length > 0){
     // Grid adaptativo: 5 columnas para ≤10 fotos, tamaño fijo para que quepan en carta
     const cols = d.fotos.length <= 4 ? 2 : d.fotos.length <= 6 ? 3 : 5;
