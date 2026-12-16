@@ -327,7 +327,8 @@ function getInspeccionGrupo(grupo){
 
 // ─── HELPERS ─────────────────────────────────────────────
 const $ = id => document.getElementById(id);
-const today = () => new Date().toISOString().split('T')[0];
+// Fecha de hoy en hora de Colombia (UTC-5). toISOString() usa UTC y después de las 7 p. m. daba la fecha de mañana.
+const today = () => new Date(Date.now() - 5*3600*1000).toISOString().slice(0,10);
 const nowTime = () => new Date().toTimeString().slice(0,5);
 function toast(msg, dur=2500){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),dur); }
 function openModal(id){ $(id).classList.add('open'); }
@@ -1099,11 +1100,6 @@ function renderInformes(filter){
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input id="inf-search" class="search-input" placeholder="Buscar por contenedor, producto, fecha..." value="${filter}">
     </div>
-    <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
-      <button onclick="eliminarTodo()" style="padding:6px 14px;background:transparent;color:#dc2626;border:1px solid #dc2626;border-radius:5px;font-size:12px;cursor:pointer;font-family:inherit">
-        🗑 Borrar todos los informes
-      </button>
-    </div>
     ${cards}`;
 
   document.getElementById('inf-search')?.addEventListener('input', function(){ renderInformes(this.value); });
@@ -1120,18 +1116,8 @@ window.eliminarInforme = function(key, contenedor){
   }).catch(function(err){ toast('Error: '+err.message); });
 };
 
-// ─── ELIMINAR TODOS ───────────────────────────────────────
-window.eliminarTodo = function(){
-  const total = Object.keys(informes).length;
-  if(!total){ toast('No hay informes para borrar'); return; }
-  if(!confirm('¿Borrar TODOS los ' + total + ' informes? Esta acción no se puede deshacer.')) return;
-  Promise.all([
-    set(ref(db,'contenedor_informes'), null),
-    set(ref(db,'contenedor_fotos'), null)
-  ]).then(function(){
-    toast('Todos los informes eliminados');
-  }).catch(function(err){ toast('Error: '+err.message); });
-};
+// Se retiró el botón "Borrar todos los informes": con un solo clic borraba todo el historial y las fotos.
+// Los informes se siguen borrando uno por uno.
 
 // ─── INIT ─────────────────────────────────────────────────
 renderNuevo();
