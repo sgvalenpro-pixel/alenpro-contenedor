@@ -1,0 +1,22 @@
+{
+  "name": "Informe Contenedores",
+  "short_name": "Contenedores",
+  "start_url": "/alenpro-contenedor/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#F5C200",
+  "icons": [
+    {
+      "src": "icono-alenpro-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icono-alenpro-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
