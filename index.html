@@ -187,8 +187,8 @@ html,body{height:100%;background:var(--bg2);font-family:-apple-system,BlinkMacSy
 <div id="print-area"></div>
 <div class="app">
   <div class="header">
-    <img src="logo.png" alt="ALEN+PRO" style="height:36px;width:auto;display:block">
-    <div class="header-meta">Alianza del Pacífico SAS<br>INF-TD-001 · v.00</div>
+    <img src="logo.png?v=2" alt="ALEN+PRO" style="height:36px;width:auto;display:block">
+    <div class="header-meta">Alimento Energético Proteico S.A.S.<br>INF-TD-001 · v.00</div>
   </div>
   <nav class="nav">
     <button class="nav-btn active" onclick="switchTab('nuevo')" id="tab-nuevo">
@@ -243,7 +243,7 @@ const db = getDatabase(fireApp);
 let informes = {};
 let currentTab = 'nuevo';
 let fotos = new Array(10).fill(null); // base64 strings
-const LOGO = "logo.png";
+const LOGO = "logo.png?v=2";
 
 // ─── INSPECCIÓN DE LA UNIDAD DE CARGA ─────────────────────
 const INSPECCION_GRUPOS = {
@@ -805,8 +805,8 @@ function _renderPreview(d){
       // ENCABEZADO
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1a1a1a;padding-bottom:8px;margin-bottom:8px">' +
         '<div>' +
-          '<img src="logo.png" alt="Alianza del Pacifico" style="height:42px;width:auto;display:block;margin-bottom:3px">' +
-          '<div style="font-size:9px;color:#666">Alianza del Pacífico S.A.S.</div>' +
+          '<img src="logo.png?v=2" alt="ALEN+PRO" style="height:42px;width:auto;display:block;margin-bottom:3px">' +
+          '<div style="font-size:9px;color:#666">Alimento Energético Proteico S.A.S.</div>' +
           '<div style="font-size:9px;color:#666">Corregimiento Puerto Caldas – Paraje La Marina – Planta ALEN+PRO · Pereira – Risaralda</div>' +
         '</div>' +
         '<div style="text-align:right">' +
@@ -846,7 +846,7 @@ function _renderPreview(d){
       '</table>' +
 
       '<div style="border-top:1px solid #e0e0dd;padding-top:5px;font-size:9px;color:#999;text-align:center">' +
-        'Alianza del Pacífico S.A.S. · Corregimiento Puerto Caldas – Paraje La Marina – Planta ALEN+PRO · Pereira – Risaralda' +
+        'Alimento Energético Proteico S.A.S. · Corregimiento Puerto Caldas – Paraje La Marina – Planta ALEN+PRO · Pereira – Risaralda' +
       '</div>' +
     '</div>';
 
@@ -867,7 +867,7 @@ function _renderPreview(d){
 
         // Mini encabezado página 2
         '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1a1a1a;padding-bottom:6px;margin-bottom:12px">' +
-          '<img src="logo.png" alt="Alianza del Pacifico" style="height:32px;width:auto;display:block">' +
+          '<img src="logo.png?v=2" alt="ALEN+PRO" style="height:32px;width:auto;display:block">' +
           '<div style="text-align:right;font-size:9px;color:#666">' +
             'INF-' + d.num + ' · ' + (d.fecha||'') + ' · Contenedor: ' + (d.contenedor||'') +
           '</div>' +
@@ -882,7 +882,7 @@ function _renderPreview(d){
         '</div>' +
 
         '<div style="border-top:1px solid #e0e0dd;margin-top:12px;padding-top:5px;font-size:9px;color:#999;text-align:center">' +
-          'Alianza del Pacífico S.A.S. · Corregimiento Puerto Caldas – Paraje La Marina – Planta ALEN+PRO · Pereira – Risaralda' +
+          'Alimento Energético Proteico S.A.S. · Corregimiento Puerto Caldas – Paraje La Marina – Planta ALEN+PRO · Pereira – Risaralda' +
         '</div>' +
       '</div>';
   } else if(d.fotosCount > 0){
@@ -951,7 +951,7 @@ function _renderPreview(d){
     pag3 =
       '<div style="font-family:Arial,sans-serif;color:#1a1a1a;width:100%">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1a1a1a;padding-bottom:6px;margin-bottom:12px">' +
-          '<img src="logo.png" alt="Alianza del Pacifico" style="height:32px;width:auto;display:block">' +
+          '<img src="logo.png?v=2" alt="ALEN+PRO" style="height:32px;width:auto;display:block">' +
           '<div style="text-align:right;font-size:9px;color:#666">' +
             'INF-' + d.num + ' · ' + (d.fecha||'') + ' · Contenedor: ' + (d.contenedor||'') +
           '</div>' +
@@ -966,7 +966,7 @@ function _renderPreview(d){
         tablaPersonas +
         firmaHTML +
         '<div style="border-top:1px solid #e0e0dd;margin-top:12px;padding-top:5px;font-size:9px;color:#999;text-align:center">' +
-          'Alianza del Pacífico S.A.S. · Corregimiento Puerto Caldas – Paraje La Marina – Planta ALEN+PRO · Pereira – Risaralda' +
+          'Alimento Energético Proteico S.A.S. · Corregimiento Puerto Caldas – Paraje La Marina – Planta ALEN+PRO · Pereira – Risaralda' +
         '</div>' +
       '</div>';
   }
